@@ -1,0 +1,6 @@
+@ShelterProjectsApi_HostAddress = http://localhost:5216
+
+GET {{ShelterProjectsApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
