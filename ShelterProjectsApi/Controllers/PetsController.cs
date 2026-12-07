@@ -3,6 +3,7 @@ using Application.Pets.DTOs;
 using Application.Pets.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace ShelterProjectsApi.Controllers
 {
@@ -32,7 +33,8 @@ namespace ShelterProjectsApi.Controllers
         [HttpPost]
         public async Task<ActionResult<PetDto>> postPet(CreatePetDto petDto) 
         {
-            var createdPet = await mediator.Send(new CreatePet.Command { PetDto = petDto });
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "";
+            var createdPet = await mediator.Send(new CreatePet.Command { PetDto = petDto, ShelterId = userId});
 
             return CreatedAtAction(nameof(getPet), new { id = createdPet.Id }, createdPet);
         }

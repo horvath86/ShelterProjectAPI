@@ -13,6 +13,7 @@ namespace Application.Pets.Commands
         public class Command : IRequest<PetDto>
         {
             public required CreatePetDto PetDto { get; set; }
+            public required string ShelterId { get; set; }
         }
 
         public class Handler(AppDbContext context) : IRequestHandler<Command, PetDto>
@@ -30,7 +31,8 @@ namespace Application.Pets.Commands
                     Gender = dto.Gender,
                     City = dto.City,
                     Description = dto.Description,
-                    ImageUrl = dto.ImageUrl
+                    ImageUrl = dto.ImageUrl,
+                    ShelterId = request.ShelterId
                 };
 
                 context.Pets.Add(pet);

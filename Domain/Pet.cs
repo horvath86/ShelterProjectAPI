@@ -17,6 +17,10 @@ namespace Domain
         public string? ImageUrl { get; set; }
         public bool IsAdopted { get; set; } = false;
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+        //Shelter
+        public required string ShelterId { get; set; }
+        public AppUser Shelter { get; set; } = null!;
     }
 
 }
