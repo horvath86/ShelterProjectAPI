@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Persistence
 {
-    internal class DbInitializer
+    public class DbInitializer
     {
         public static async Task SeedData(AppDbContext context)
         {
