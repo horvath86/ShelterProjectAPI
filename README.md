@@ -56,7 +56,7 @@ A RESTful ASP.NET Core backend API for a pet adoption platform connecting animal
 1. **Clone the repository:**
 
    ```bash
-   git clone https://github.com
+   git clone https://github.com/horvath86/ShelterProjectAPI.git
    cd ShelterProjectAPI
    ```
 
