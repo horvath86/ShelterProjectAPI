@@ -1,12 +1,14 @@
+using Application.Core;
+using Application.Interfaces;
 using Application.Pets.Queries;
 using Application.Pets.Validators;
+using Domain;
+using FluentValidation;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 using ShelterProjectsApi.Middleware;
-using Application.Core;
-using FluentValidation;
-using Domain;
-using Microsoft.AspNetCore.Identity;
+using ShelterProjectsApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,6 +41,9 @@ builder.Services.AddProblemDetails();
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+builder.Services.Configure<CloudinarySettings>(builder.Configuration.GetSection("CloudinarySettings"));
+builder.Services.AddScoped<IPhotoService, PhotoService>();
 
 var app = builder.Build();
 

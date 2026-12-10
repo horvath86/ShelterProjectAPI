@@ -9,21 +9,26 @@ namespace Application.Pets.Commands
 {
     public class EditPet
     {
-        public class Command : IRequest<bool>
+        public class Command : IRequest<PetActionResult>
         {
             public required string Id { get; set; }      
             public required EditPetDto PetDto { get; set; }
+            public required string UserId { get; set; }
         }
 
-        public class Handler(AppDbContext context) : IRequestHandler<Command, bool>
+        public class Handler(AppDbContext context) : IRequestHandler<Command, PetActionResult>
         {
-            public async Task<bool> Handle(Command request, CancellationToken cancellationToken)
+            public async Task<PetActionResult> Handle(Command request, CancellationToken cancellationToken)
             {
                 var pet = await context.Pets.FindAsync([request.Id], cancellationToken);
 
                 if (pet == null)
                 {
-                    return false;
+                    return PetActionResult.NotFound;
+                }
+                if (pet.ShelterId != request.UserId) 
+                { 
+                    return PetActionResult.Forbidden; 
                 }
 
                 var dto = request.PetDto;
@@ -39,7 +44,7 @@ namespace Application.Pets.Commands
                 pet.IsAdopted = dto.IsAdopted;
 
                 await context.SaveChangesAsync(cancellationToken);
-                return true;
+                return PetActionResult.Success;
 
                
             }

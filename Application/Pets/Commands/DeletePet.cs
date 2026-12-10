@@ -1,4 +1,5 @@
-﻿using MediatR;
+﻿using Domain;
+using MediatR;
 using Persistence;
 using System;
 using System.Collections.Generic;
@@ -8,25 +9,30 @@ namespace Application.Pets.Commands
 {
     public class DeletePet
     {
-        public class Command : IRequest<bool>
+        public class Command : IRequest<PetActionResult>
         {
             public required string Id { get; set; }
+            public required string UserId { get; set; }
         }
 
-        public class Handler(AppDbContext context) : IRequestHandler<Command, bool>
+        public class Handler(AppDbContext context) : IRequestHandler<Command, PetActionResult>
         {
-            public async Task<bool> Handle(Command request, CancellationToken cancellationToken)
+            public async Task<PetActionResult> Handle(Command request, CancellationToken cancellationToken)
             {
                 var existingPet = await context.Pets.FindAsync([request.Id], cancellationToken);
 
                 if (existingPet == null)
                 {
-                    return false;
+                    return PetActionResult.NotFound;
+                }
+                if (existingPet.ShelterId != request.UserId) 
+                { 
+                    return PetActionResult.Forbidden; 
                 }
 
                 context.Pets.Remove(existingPet);
                 await context.SaveChangesAsync(cancellationToken);
-                return true;
+                return PetActionResult.Success;
             }
         }
     }
